@@ -227,7 +227,7 @@
   <canvas bind:this={canvas} aria-hidden="true"></canvas>
   <h1 class="path"><span class="slash">/</span>{path}</h1>
   <p use:trace={{ gap: 1, prose: true }}>
-    Nothing is here, go <a class="inline" href="/">somewhere else</a>?
+    nothin here, go <a class="inline" href="/">somewhere else</a>?
   </p>
 </section>
 
