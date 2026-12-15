@@ -1,14 +1,4 @@
-<script>
-  /** @type {{ to: 'out' | 'on' }} */
-  let { to } = $props();
-
-  const PATHS = {
-    out: 'M3 9 9 3M4.5 3H9v4.5',
-    on: 'M2 6h8M7 3l3 3-3 3',
-  };
-</script>
-
-<svg viewBox="0 0 12 12" aria-hidden="true"><path d={PATHS[to]} /></svg>
+<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" /></svg>
 
 <style>
   svg {

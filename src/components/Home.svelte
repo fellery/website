@@ -29,7 +29,7 @@
       </p>
       <ul class="contacts" use:trace>
         {#each CONTACTS as c (c.href)}
-          <li><a class="label quiet" href={c.href} target="_blank" rel="noopener">{c.label} <Arrow to="out" /></a></li>
+          <li><a class="label quiet" href={c.href} target="_blank" rel="noopener">{c.label} <Arrow /></a></li>
         {/each}
       </ul>
     </section>

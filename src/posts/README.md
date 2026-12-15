@@ -1,13 +1,13 @@
 # Writing a post
 
 Each post is a folder here. The folder's name is the post's address:
-`src/posts/placeholder/` is `/log/placeholder`. Nothing else needs
+`src/posts/start-here/` is `/log/start-here`. Nothing else needs
 changing: the log list, the post's page and the build all find posts here.
 
 ```
-src/posts/placeholder/
+src/posts/start-here/
   index.svx         the post
-  Squares.svelte    a widget only this post uses
+  Chart.svelte      a widget only this post uses
   diagram.png       a picture it shows
 ```
 
@@ -18,15 +18,18 @@ starts with its frontmatter:
 
 ```md
 ---
-title: A placeholder post
+title: start here
 date: 2026-12-14
+kind: thought
 summary: One line for the list, if it wants one.
 draft: true
 ---
 ```
 
-`title` and `date` (as `YYYY-MM-DD`) are needed; the build stops and names the
-post if either is missing. A post with `draft: true` shows while writing
+`title`, `date` (as `YYYY-MM-DD`) and `kind` are needed; the build stops and
+names the post if one is missing. `kind` is `thought` for an entry that thinks
+something through, or `build` for one about making something; the log marks
+each with its icon. A post with `draft: true` shows while writing
 (`npm run dev`) and is left out of the site entirely, words and widgets.
 Delete the line, or set it to `false`, to publish.
 
@@ -70,11 +73,11 @@ script at the top of the post and use them like HTML:
 ```svelte
 <script>
   import Figure from '../../components/post/Figure.svelte';
-  import Squares from './Squares.svelte';
+  import Chart from './Chart.svelte';
 </script>
 
 <Figure caption="What the slider changes.">
-  <Squares />
+  <Chart />
 </Figure>
 ```
 

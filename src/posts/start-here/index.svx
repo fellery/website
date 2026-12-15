@@ -1,0 +1,8 @@
+---
+title: start here
+date: 2026-12-15
+kind: thought
+draft: true
+---
+
+_work in progress_
