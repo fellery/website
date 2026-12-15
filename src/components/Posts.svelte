@@ -1,7 +1,7 @@
 <script>
   import { POSTS } from '../lib/posts.js';
   import { day } from '../lib/date.js';
-  import Arrow from './Arrow.svelte';
+  import Kind from './Kind.svelte';
 </script>
 
 {#if !POSTS.length}
@@ -20,8 +20,10 @@
         <li>
           <a href="/log/{p.slug}">
             <time datetime={p.date}>{day(p.date)}</time>
-            <span class="name">{p.title}</span>
-            <span class="go"><Arrow to="on" /></span>
+            <span class="title">
+              <span class="kind"><Kind kind={p.kind} /></span>
+              <span class="name">{p.title}</span>
+            </span>
           </a>
         </li>
       {/each}
@@ -55,7 +57,7 @@
   }
   a {
     display: grid;
-    grid-template-columns: 120px minmax(0, 1fr) 16px;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: 16px;
     height: 56px;
@@ -69,27 +71,27 @@
   a:focus-visible {
     outline-offset: -1px;
   }
-  time,
-  .go {
+  time {
     color: var(--muted);
+    white-space: nowrap;
   }
-  .go {
+  .title {
     display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+  }
+  .kind {
+    display: flex;
+    align-self: flex-start;
+    margin-top: -3px;
+    color: var(--muted);
   }
   .name {
     overflow: hidden;
     color: var(--ink-strong);
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-  a:global([data-held]) .go,
-  a:hover .go,
-  a:focus-visible .go {
-    color: var(--ink-strong);
-  }
-  @media (max-width: 720px) {
-    a {
-      grid-template-columns: 96px minmax(0, 1fr) 16px;
-    }
   }
 </style>
