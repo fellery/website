@@ -139,11 +139,12 @@
   scrollbar-color: var(--faint) transparent;
 }
 
-/* The scrollbar's room kept on every page, so a page long enough to scroll
-   doesn't push the top bar over when it opens. */
+/* No scrollbar for the page itself: most pages fit one screen, and one that
+   doesn't (a post) would push the top bar over when its bar appeared.
+   It still scrolls by wheel, touch and keys; boxes inside keep theirs. */
 html {
   background: var(--bg);
-  scrollbar-gutter: stable;
+  scrollbar-width: none;
 }
 
 body {
