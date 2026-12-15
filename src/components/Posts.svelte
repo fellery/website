@@ -10,7 +10,7 @@
 {#if !POSTS.length}
   <section class="note">
     <p class="label muted">Blog</p>
-    <p>Nothing here yet.</p>
+    <p>nothing here... yet</p>
   </section>
 {:else}
   <section class="list">
