@@ -1,0 +1,263 @@
+/* The same system as finalsboard.com: one monospaced face, grays, hairlines,
+   square corners, and inversion for whatever is active. */
+:root {
+  --bg: #08090b;
+  --ink: #d9dadc;
+  --ink-strong: #ffffff;
+  --muted: #8a8d93;
+  --faint: #4a4d53;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.24);
+  --row-hover: rgb(255 255 255 / 0.035);
+  --stroke: 1px;
+  --font-mono: 'Martian Mono', ui-monospace, 'Cascadia Mono', monospace;
+  --page: 1120px;
+  color-scheme: dark;
+}
+
+/* The light theme: the same steps, the other way up. index.html picks the
+   theme before the first paint, from the visitor's choice or their system. */
+:root[data-theme='light'] {
+  --bg: #f4f4f2;
+  --ink: #2c2d30;
+  --ink-strong: #08090b;
+  --muted: #6c6f75;
+  --faint: #a6a8ad;
+  --line: rgb(0 0 0 / 0.1);
+  --line-strong: rgb(0 0 0 / 0.24);
+  --row-hover: rgb(0 0 0 / 0.04);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* While a view transition shows (lib/shift.js), the page takes no pointer.
+   In Firefox a mouse press during one draws the old and new pictures half
+   faded into each other, a gray, until it ends. A click then does nothing;
+   keys still work, and wait their turn. */
+:root[data-shift] {
+  pointer-events: none;
+}
+
+/* Changing theme: the old page stays as it was, and the new one is shown
+   through a growing circle, not faded over it. The circle is CSS so it is
+   there from the new page's first frame; lib/theme.svelte.js sets where it
+   starts and how far it goes. */
+:root[data-shift='theme']::view-transition-old(root),
+:root[data-shift='theme']::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root[data-shift='theme']::view-transition-new(root) {
+  animation: spread 560ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes spread {
+  from {
+    clip-path: circle(0px at var(--spread-x) var(--spread-y));
+  }
+  to {
+    clip-path: circle(var(--spread-r) at var(--spread-x) var(--spread-y));
+  }
+}
+/* Changing page (lib/router.svelte.js): the bar holds still, and the page
+   under it slides a little the way the move goes, along the bar or into an
+   item. The old one leaves quickly, the new one settles in after it. The dot
+   texture is kept apart so it stays over both. */
+:root[data-shift='forward'] {
+  --shift: 1;
+}
+:root[data-shift='back'] {
+  --shift: -1;
+}
+:root[data-shift='forward'] main,
+:root[data-shift='back'] main {
+  view-transition-name: page;
+}
+/* The bar is shown live, not faded from a picture of it: the line under
+   its links keeps moving through the change, and a faded copy of where it
+   was would show as a second line. */
+:root[data-shift='forward']::view-transition-old(root),
+:root[data-shift='back']::view-transition-old(root) {
+  display: none;
+}
+:root[data-shift='forward']::view-transition-new(root),
+:root[data-shift='back']::view-transition-new(root) {
+  animation: none;
+}
+:root[data-shift='forward'] body::after,
+:root[data-shift='back'] body::after {
+  view-transition-name: grain;
+}
+::view-transition-group(page) {
+  animation-duration: 420ms;
+}
+::view-transition-old(page) {
+  animation: page-out 160ms cubic-bezier(0.4, 0, 1, 1) both;
+  mix-blend-mode: normal;
+}
+::view-transition-new(page) {
+  animation: page-in 340ms cubic-bezier(0.2, 0, 0, 1) 90ms both;
+  mix-blend-mode: normal;
+}
+::view-transition-old(grain) {
+  display: none;
+}
+::view-transition-new(grain) {
+  animation: none;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--shift) * -10px));
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--shift) * 18px));
+  }
+}
+
+/* Where a browser can't do that, the colors fade across instead; the
+   theme button's icon keeps its own movement. */
+.theming,
+.theming *:not(svg *),
+.theming *::before,
+.theming *::after {
+  transition:
+    background-color 0.5s,
+    color 0.5s,
+    border-color 0.5s !important;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--faint) transparent;
+}
+
+/* The scrollbar's room kept on every page, so a page long enough to scroll
+   doesn't push the top bar over when it opens. */
+html {
+  background: var(--bg);
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A fine halftone over everything, as print: the old site's texture. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: radial-gradient(var(--ink-strong) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+::selection {
+  background: var(--ink-strong);
+  color: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: var(--stroke) solid var(--ink-strong);
+  outline-offset: 2px;
+}
+
+/* Small uppercase mono, the label voice. */
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* A quiet link: muted until pointed at or focused, or held through a view
+   transition (lib/shift.js). The bar, the contacts, back links. */
+.quiet {
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.quiet[data-held],
+.quiet:hover,
+.quiet:focus-visible {
+  color: var(--ink-strong);
+}
+
+/* A short message in place of a page: nothing here yet. */
+.note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: 18vh;
+}
+@media (max-width: 720px) {
+  .note {
+    padding-top: 10vh;
+  }
+}
+
+/* A link that does one thing: square, outlined, inverted on hover. */
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 20px;
+  border: var(--stroke) solid var(--line-strong);
+  color: var(--ink-strong);
+}
+.outline-button[data-held],
+.outline-button:hover,
+.outline-button:focus-visible {
+  background: var(--ink-strong);
+  color: var(--bg);
+}
+
+/* The underline that moves to the link pointed at (lib/trace.js), which
+   places and sizes it each frame; this is only its look. Placed from the
+   group's corner, so its numbers are the group's own pixels. */
+.trace {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  height: var(--stroke);
+  background: var(--ink-strong);
+  pointer-events: none;
+}

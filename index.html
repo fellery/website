@@ -1,180 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>marco</title>
-  <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-  <style>
-    #wipe { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
-    #wipe .pane {
-      position: absolute; left: 0; right: 0; height: 70%;
-      background: #0a0a0b;
-      transition: transform 0.4s cubic-bezier(0.5, 0, 0.2, 1);
-    }
-    #wipe .pane.top {
-      top: 0;
-      -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
-      mask-image: linear-gradient(to bottom, #000 72%, transparent);
-    }
-    #wipe .pane.bot {
-      bottom: 0;
-      -webkit-mask-image: linear-gradient(to top, #000 72%, transparent);
-      mask-image: linear-gradient(to top, #000 72%, transparent);
-    }
-    #wipe.go .pane.top { transform: translateY(-100%); }
-    #wipe.go .pane.bot { transform: translateY(100%); }
-    @media (prefers-reduced-motion: reduce) {
-      #wipe .pane { transition: none; }
-    }
-    #toosmall {
-      position: fixed; inset: 0; z-index: 9000;
-      display: none;
-      align-items: center; justify-content: center;
-      text-align: center;
-      padding: 32px 24px;
-      background: #0a0a0b;
-      color: #f2efe9;
-      font-family: 'Martian Mono', ui-monospace, monospace;
-      -webkit-font-smoothing: antialiased;
-    }
-    html.too-small #toosmall { display: flex; }
-    #toosmall h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
-    #toosmall .too { color: #7a7670; transition: color 0.2s; }
-    @media (prefers-reduced-motion: reduce) {
-      #toosmall .too { transition: none; }
-    }
-  </style>
-  <script>
-    (function () {
-      var MOBILE = '(pointer: coarse) and (hover: none)';
-      var NARROW = '(max-width: 480px)';
-
-      var mqMobile = matchMedia(MOBILE);
-      var mqNarrow = matchMedia(NARROW);
-      var onMq = function (mq, fn) {
-        mq.addEventListener ? mq.addEventListener('change', fn) : mq.addListener(fn);
-      };
-
-      var isMobile = function () { return mqMobile.matches; };
-      var isNarrow = function () { return !mqMobile.matches && mqNarrow.matches; };
-      window.__isMobile = isMobile;
-
-      var mobile = isMobile();
-      var css = document.createElement('link');
-      css.rel = 'stylesheet';
-      css.href = mobile ? 'mobile.css' : 'styles.css';
-      document.head.appendChild(css);
-
-      var timer;
-      onMq(mqMobile, function () {
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-          if (mqMobile.matches !== mobile) location.reload();
-        }, 250);
-      });
-
-      var GOAL = 480;
-      var GRAY = [122, 118, 112], BLUE = [0, 132, 190];
-      var tooEl = null;
-      var paintToo = function () {
-        if (!document.documentElement.classList.contains('too-small')) return;
-        tooEl = tooEl || document.querySelector('#toosmall .too');
-        var t = Math.max(0, Math.min(1, innerWidth / GOAL));
-        var c = GRAY.map(function (g, i) { return Math.round(g + (BLUE[i] - g) * t); });
-        tooEl.style.color = 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
-      };
-
-      var syncOverlay = function () {
-        document.documentElement.classList.toggle('too-small', !mobile && isNarrow());
-        paintToo();
-      };
-      onMq(mqNarrow, syncOverlay);
-      addEventListener('resize', paintToo, { passive: true });
-      window.__syncOverlay = syncOverlay;
-
-      window.__loadSite = function () {
-        function script(src, cb) {
-          var s = document.createElement('script');
-          s.src = src;
-          if (cb) s.onload = cb;
-          document.body.appendChild(s);
-        }
-        if (mobile) {
-          script('mobile.js');
-        } else {
-          script('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js', function () {
-            script('app.js');
-          });
-        }
-      };
-    })();
-  </script>
-</head>
-<body>
-  <div id="wipe">
-    <div class="pane top"></div>
-    <div class="pane bot"></div>
-  </div>
-
-  <div id="toosmall" role="alert">
-    <h1>window <span class="too">too</span> small</h1>
-  </div>
-
-  <template id="desktop-markup">
-    <div class="stage">
-      <nav class="cluster">
-        <div class="node" data-label="about" style="--c:#0084be"><div class="shape square"></div></div>
-        <div class="node" data-label="projects" style="--c:#0084be"><div class="shape square"></div></div>
-        <div class="node" data-label="blog" style="--c:#0084be"><div class="shape square"></div></div>
-      </nav>
-
-      <div class="label-layer"></div>
-
-      <div class="home">
-        <div class="wordmark" aria-label="marco"></div>
-      </div>
-
-      <div id="content"></div>
-
-      <div id="adv-chev">
-        <button class="adv-btn" aria-label="Next section">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="lightbox">
-      <button class="lb-close" aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <div class="lb-media"></div>
-    </div>
-  </template>
-
-  <script>
-    (function () {
-      if (!window.__isMobile()) {
-        document.body.appendChild(document.getElementById('desktop-markup').content.cloneNode(true));
-        window.__syncOverlay();
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08090b" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="description" content="Marco Todorov, a full stack software engineer at Guidewire, and the maker of finalsboard.com." />
+    <title>marco</title>
+    <!-- The handwritten &, light on a dark tile: the SVG for most browsers;
+         the PNG is for browsers without SVG icons; the last, home screens. -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // The theme before anything is drawn, so a light page never flashes
+      // dark first: the visitor's kept choice, or else their system's. The
+      // browser's bar too. Its grounds are app.css's --bg, as below.
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem('theme');
+        } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').content = '#f4f4f2';
+      })();
+    </script>
+    <style>
+      html {
+        background: #08090b;
       }
-      window.__loadSite();
-
-      var wipe = document.getElementById('wipe');
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        wipe.remove();
-        return;
+      html[data-theme='light'] {
+        background: #f4f4f2;
       }
-      wipe.addEventListener('transitionend', function (e) {
-        if (e.target.classList.contains('pane')) wipe.remove();
-      });
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () { wipe.classList.add('go'); });
-      });
-    })();
-  </script>
-</body>
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <!-- Without script: a way to reach Marco, as CONTACTS in src/lib/content.js. -->
+    <noscript>
+      <p style="padding: 48px 24px; color: #d9dadc; font-family: monospace">
+        Marco Todorov · <a href="https://github.com/fellery" style="color: #fff">GitHub</a>
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
