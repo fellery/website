@@ -26,7 +26,7 @@
 </article>
 
 <style>
-  /* Starts as far down as the blog list does, so going between them
+  /* Starts as far down as the log list does, so going between them
      doesn't jump. */
   article {
     display: flex;

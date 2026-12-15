@@ -9,19 +9,19 @@
 
 {#if !POSTS.length}
   <section class="note">
-    <p class="label muted">Blog</p>
+    <p class="label muted">Log</p>
     <p>nothing here... yet</p>
   </section>
 {:else}
   <section class="list">
     <h2 class="head label">
-      <span>Blog</span>
+      <span>Log</span>
       <span class="faint">{String(POSTS.length).padStart(2, '0')}</span>
     </h2>
     <ol class="rows">
       {#each POSTS as p (p.slug)}
         <li>
-          <a href="/blog/{p.slug}">
+          <a href="/log/{p.slug}">
             <time datetime={p.date}>{day(p.date)}</time>
             <span class="name">{p.title}</span>
             <span class="go"><Arrow to="on" /></span>

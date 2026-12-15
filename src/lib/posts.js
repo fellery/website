@@ -1,4 +1,4 @@
-// The blog's posts, found where they are written: a folder each in
+// The log's posts, found where they are written: a folder each in
 // src/posts, its words in index.svx (src/posts/README.md says how to write
 // one). The list reads only their frontmatter; a post's page, words and
 // widgets, is its own script, fetched when it is first shown, so the site

@@ -34,7 +34,7 @@ export function pathOf({ section, slug }) {
   return slug ? `/${section}/${encodeURIComponent(slug)}` : `/${section}`;
 }
 
-/** The tab's title: `marco`, `marco / blog`, `marco / <post title>`.
+/** The tab's title: `marco`, `marco / log`, `marco / <post title>`.
     @param {Route} route @param {Named[]} posts */
 export function titleOf(route, posts) {
   if (route.missing) return 'marco / not found';
@@ -48,7 +48,7 @@ export function titleOf(route, posts) {
 export function allRoutes(posts) {
   /** @type {Route[]} */
   const routes = [HOME, ...SECTIONS.map((section) => ({ section, slug: null }))];
-  for (const p of posts) routes.push({ section: 'blog', slug: p.slug });
+  for (const p of posts) routes.push({ section: 'log', slug: p.slug });
   return routes;
 }
 
