@@ -1,13 +1,7 @@
 <script>
-  // One button for the theme: a moon in dark, a sun in light. Changing it
-  // morphs one into the other: the moon's shadow slides off as it shrinks to
-  // the sun's disc, and the rays turn and fade in around it; the way back,
-  // they fold away and the shadow slides back on.
-
   import { choose, theme } from '../lib/theme.svelte.js';
 
   const dark = $derived(theme.current === 'dark');
-  /** The sun's rays, every 45°. */
   const RAYS = Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4);
 </script>
 
@@ -15,7 +9,6 @@
   class="toggle"
   class:dark
   onclick={(e) => {
-    // The new theme spreads out from the button's middle.
     const r = e.currentTarget.getBoundingClientRect();
     choose(dark ? 'light' : 'dark', { x: r.left + r.width / 2, y: r.top + r.height / 2 });
   }}
@@ -67,15 +60,11 @@
     overflow: visible;
   }
 
-  /* One smooth ease for every part, and no overshoot: a bounce past the
-     end made the icon pop, and redraw unevenly at that size. */
   .disc,
   .shadow,
   .rays {
     --ease: cubic-bezier(0.45, 0, 0.2, 1);
   }
-  /* The disc and its shadow change their own size and place rather than
-     being scaled, so they are drawn sharp at every step. */
   .disc {
     r: 5px;
     transition: r 0.5s var(--ease);
@@ -94,14 +83,11 @@
     stroke-linecap: round;
     transform-box: view-box;
     transform-origin: 12px 12px;
-    /* To the sun: in only once the disc has shrunk clear of them. */
     transition:
       transform 0.5s var(--ease),
       opacity 0.3s var(--ease) 0.15s;
   }
 
-  /* Moon: the disc full size, its shadow over the upper right, the rays
-     turned away and gone. Sun: the shadow off, the disc small, the rays out. */
   .dark .disc {
     r: 8px;
   }
@@ -109,7 +95,6 @@
     cx: 20px;
     cy: 5.6px;
   }
-  /* To the moon: gone at once, before the disc grows into them. */
   .dark .rays {
     opacity: 0;
     transform: rotate(-90deg);

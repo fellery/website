@@ -1,10 +1,4 @@
 <script>
-  // One post: its date and title, then its page, written in Markdown with
-  // whatever widgets it brings (src/posts/<slug>/index.svx). The router has
-  // fetched the page before this shows (lib/router.svelte.js), so it is here.
-  // Below, how the Markdown looks: the elements it writes are styled here,
-  // in the post's column, and nowhere else.
-
   import { POSTS, loadedBody } from '../lib/posts.js';
   import { day } from '../lib/date.js';
 
@@ -26,8 +20,6 @@
 </article>
 
 <style>
-  /* Starts as far down as the log list does, so going between them
-     doesn't jump. */
   article {
     display: flex;
     flex-direction: column;
@@ -47,7 +39,6 @@
     line-height: 1.1;
   }
 
-  /* The text set in from the left, under the title's end, as a column. */
   .body {
     max-width: 64ch;
     margin-left: 33%;
@@ -75,7 +66,6 @@
     color: var(--ink-strong);
     font-weight: 700;
   }
-  /* Links in running text: underlined, so they read as links anywhere. */
   .body :global(a) {
     color: var(--ink-strong);
     text-decoration: underline;
@@ -88,7 +78,6 @@
   .body :global(a:focus-visible) {
     text-decoration-color: var(--ink-strong);
   }
-  /* Code in the site's mono, here and in pre: not the browser's default. */
   .body :global(code) {
     padding: 1px 5px;
     font-family: inherit;
@@ -133,8 +122,6 @@
     max-width: 100%;
     height: auto;
   }
-  /* Math a little larger than the text: its face runs small beside the
-     mono. A formula on its own line, centered, and scrolled if too wide. */
   .body :global(math) {
     font-size: 1.15em;
   }
@@ -142,9 +129,6 @@
     overflow-x: auto;
     font-size: 1.5em;
   }
-  /* Firefox paints a selected operator in its own system color and
-     ignores ::selection there, so the = would turn teal. Leave operators
-     out of the selection in Firefox alone. */
   @supports (-moz-appearance: none) {
     .body :global(math mo) {
       user-select: none;

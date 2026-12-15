@@ -1,7 +1,4 @@
 <script>
-  // The posts as a table, newest first: a row each, the whole row a link.
-  // Until there are any, a note saying so.
-
   import { POSTS } from '../lib/posts.js';
   import { day } from '../lib/date.js';
   import Arrow from './Arrow.svelte';
@@ -69,7 +66,6 @@
   a:focus-visible {
     background: var(--row-hover);
   }
-  /* The focus ring inside the row's edges. */
   a:focus-visible {
     outline-offset: -1px;
   }
