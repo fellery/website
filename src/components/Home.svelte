@@ -10,7 +10,7 @@
 <div class="center">
   <div class="intro">
     <section class="bio">
-      <p class="lede" use:trace={{ gap: 1, prose: true }}>
+      <p use:trace={{ gap: 1, prose: true }}>
         I'm a full stack engineer at <a
           class="inline"
           href="https://www.guidewire.com/"
@@ -61,15 +61,12 @@
     flex-direction: column;
     gap: 12px;
   }
-  .lede {
-    color: var(--ink-strong);
-  }
   p {
     line-height: 1.7;
     /* No word left alone on a last line. */
     text-wrap: pretty;
   }
-  /* A link inside the text: as bright as the lede, and on one line so its
+  /* A link inside the text: brighter than it, and on one line so its
      underline has one place to sit. */
   .inline {
     color: var(--ink-strong);
