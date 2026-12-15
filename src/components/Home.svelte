@@ -1,7 +1,4 @@
 <script>
-  // Home: the bio and the name, side by side in one small block at the
-  // middle of the window, and nothing else.
-
   import { CONTACTS } from '../lib/content.js';
   import { trace } from '../lib/trace.js';
   import Arrow from './Arrow.svelte';
@@ -41,7 +38,6 @@
 </div>
 
 <style>
-  /* All the room the page leaves, with the block centered in it. */
   .center {
     display: grid;
     flex: 1;
@@ -63,11 +59,8 @@
   }
   p {
     line-height: 1.7;
-    /* No word left alone on a last line. */
     text-wrap: pretty;
   }
-  /* A link inside the text: brighter than it, and on one line so its
-     underline has one place to sit. */
   .inline {
     color: var(--ink-strong);
     white-space: nowrap;

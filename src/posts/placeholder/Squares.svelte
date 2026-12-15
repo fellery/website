@@ -1,5 +1,4 @@
 <script>
-  // The placeholder post's widget: a slider and as many squares as it says.
   import Slider from '../../components/post/Slider.svelte';
 
   let count = $state(6);

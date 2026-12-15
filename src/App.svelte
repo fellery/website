@@ -10,17 +10,15 @@
 
   const route = $derived(router.route);
 
-  /** The bar's pages. */
   const PAGES = [
     { section: null, name: 'Me' },
     { section: /** @type {const} */ ('log'), name: 'Log' },
   ];
 
-  /** Whether a bar page is the view shown, or the section it is in.
-      @param {{ section: string | null }} page */
+  /** @param {{ section: string | null }} page */
   const here = (page) => !route.missing && route.section === page.section;
 
-  /** Escape goes up a level. @param {KeyboardEvent} e */
+  /** @param {KeyboardEvent} e */
   function onKey(e) {
     if (e.key !== 'Escape' || e.repeat || e.defaultPrevented) return;
     go(route.missing ? HOME : up(route));
@@ -29,9 +27,6 @@
   /** @type {HTMLElement} */
   let main;
   let first = true;
-  // A new view starts at the top, as a new page would. And if what had
-  // focus went with the old view, the new one takes it, so the keyboard
-  // and a screen reader carry on from there rather than from the page's top.
   $effect(() => {
     void route;
     scrollTo({ top: 0 });
@@ -73,7 +68,6 @@
 </div>
 
 <style>
-  /* The window's height exactly, so a page that fits never scrolls. */
   .page {
     display: flex;
     flex-direction: column;
@@ -86,16 +80,12 @@
     flex: 1;
     flex-direction: column;
     padding-bottom: 120px;
-    /* It takes focus only to pass it on, after a change of view. */
     outline: none;
   }
-  /* Home's block, and the not found page, are centered in what is left, so
-     they need no room below beyond the top line's height, matching it. */
   main.home {
     padding-bottom: 96px;
   }
 
-  /* The theme on the left, the pages on the right. */
   .bar {
     display: flex;
     align-items: center;

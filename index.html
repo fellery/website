@@ -7,15 +7,10 @@
     <meta name="color-scheme" content="dark light" />
     <meta name="description" content="Marco Todorov, a full stack software engineer at Guidewire, and the maker of finalsboard.com." />
     <title>marco</title>
-    <!-- The handwritten &, light on a dark tile: the SVG for most browsers;
-         the PNG is for browsers without SVG icons; the last, home screens. -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script>
-      // The theme before anything is drawn, so a light page never flashes
-      // dark first: the visitor's kept choice, or else their system's. The
-      // browser's bar too. Its grounds are app.css's --bg, as below.
       (function () {
         var t = null;
         try {
@@ -37,7 +32,6 @@
   </head>
   <body>
     <div id="app"></div>
-    <!-- Without script: a way to reach Marco, as CONTACTS in src/lib/content.js. -->
     <noscript>
       <p style="padding: 48px 24px; color: #d9dadc; font-family: monospace">
         Marco Todorov · <a href="https://github.com/fellery" style="color: #fff">GitHub</a>

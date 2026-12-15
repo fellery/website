@@ -1,31 +1,14 @@
 <script>
-  // Not found: a 404 made of the page's own halftone dots. Each dot is as
-  // big as the share of its cell the numerals cover, a slow wave runs
-  // through them, and they lean away from the pointer. Under it, the
-  // address that has nothing at it, and a way somewhere else.
-  //
-  // Drawn so a frame costs little: the faint dots around the numerals never
-  // move, so they are drawn once, apart, and only copied in; the numerals'
-  // dots are one shape, filled once a frame; and nothing is measured or
-  // looked up while it runs, only when the size or the theme changes.
-
   import { onMount } from 'svelte';
   import { trace } from '../lib/trace.js';
 
-  /** The dots' spacing, and the biggest one, in CSS pixels. */
   const CELL = 5;
   const DOT = 2.2;
-  /** How far the pointer pushes, and how wide its reach. */
   const PUSH = 11;
   const REACH = 40;
-  /** How quickly the push follows the pointer, and comes and goes, in
-      seconds to close most of the gap. */
   const FOLLOW = 0.05;
   const FADE = 0.18;
 
-  // The address, its first slash apart: it hangs off the left, so the
-  // name is what is centered. A slash is a whole character wide but has
-  // little ink, so centered with it the name looks pushed right.
   const path = decodeURIComponent(location.pathname).replace(/^\//, '');
 
   /** @type {HTMLCanvasElement} */
@@ -34,11 +17,8 @@
   onMount(() => {
     const ctx = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    /** The faint dots, drawn once at each size and theme. */
     const ground = document.createElement('canvas');
     const g = /** @type {CanvasRenderingContext2D} */ (ground.getContext('2d'));
-    // The numerals' dots: where each sits, how much of its cell is covered,
-    // and where it is in the wave.
     let xs = new Float32Array(0);
     let ys = new Float32Array(0);
     let sizes = new Float32Array(0);
@@ -50,12 +30,9 @@
     let frame = 0;
     let last = 0;
     let ready = false;
-    // The pointer: where it is, and where the push is, which follows it.
     const aim = { x: 0, y: 0, on: 0 };
     const at = { x: 0, y: 0, on: 0 };
 
-    /** Lays the dots out for the canvas's size: the numerals drawn small,
-        a few pixels a cell, give how much of each cell they cover. */
     function measure() {
       const box = canvas.getBoundingClientRect();
       width = box.width;
@@ -90,7 +67,6 @@
           const cover = sum / (255 * scale * scale);
           if (cover > 0.02) on.push([ox + x * CELL, oy + y * CELL, DOT * Math.sqrt(cover), x * 0.09 + y * 0.13]);
           else {
-            // Fading out toward the edges, so the canvas has none.
             const ex = (2 * x) / (cols - 1) - 1;
             const ey = (2 * y) / (rows - 1) - 1;
             const fade = Math.max(0, 1 - ex * ex - ey * ey);
@@ -106,8 +82,7 @@
 
     /** @type {number[][]} */
     let faint = [];
-    /** The faint dots, onto their own canvas, in the theme's ink.
-        @param {number[][]} [off] */
+    /** @param {number[][]} [off] */
     function paint(off = faint) {
       faint = off;
       ink = getComputedStyle(canvas).color;
@@ -123,7 +98,7 @@
       g.globalAlpha = 1;
     }
 
-    /** @param {number} t seconds */
+    /** @param {number} t */
     function draw(t) {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -136,10 +111,7 @@
       for (let i = 0; i < xs.length; i++) {
         let x = xs[i];
         let y = ys[i];
-        // A wave along the diagonal, so the numerals seem to breathe.
         const r = still ? sizes[i] : sizes[i] * (0.82 + 0.18 * Math.sin(t * 1.6 - phases[i]));
-        // Away from the pointer, falling off as a bell; nothing to work out
-        // for the dots well out of its reach.
         if (pushing) {
           const dx = x - at.x;
           const dy = y - at.y;
@@ -158,7 +130,6 @@
 
     /** @param {number} now */
     function step(now) {
-      // Eased by time, not by frame, so it feels the same at any rate.
       const dt = Math.min(0.05, (now - (last || now)) / 1000);
       last = now;
       const follow = 1 - Math.exp(-dt / FOLLOW);
@@ -181,7 +152,6 @@
       const r = canvas.getBoundingClientRect();
       aim.x = e.clientX - r.left;
       aim.y = e.clientY - r.top;
-      // Coming in, the push starts where the pointer is, not where it left.
       if (at.on < 0.01) Object.assign(at, { x: aim.x, y: aim.y });
       aim.on = 1;
     };
@@ -192,14 +162,12 @@
       measure();
       draw(performance.now() / 1000);
     });
-    // A new theme, a new ink.
     const themed = new MutationObserver(() => {
       if (!ready) return;
       paint();
       draw(performance.now() / 1000);
     });
 
-    // The numerals in the site's face, once it is in.
     document.fonts.load("700 32px 'Martian Mono'").then(() => {
       ready = true;
       measure();

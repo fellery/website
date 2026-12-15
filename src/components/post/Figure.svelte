@@ -1,11 +1,4 @@
 <script>
-  // A figure in a post: a widget, a picture or a diagram in a hairline
-  // frame, with a caption under it.
-  //
-  //   <Figure caption="What the slider changes.">
-  //     <Squares />
-  //   </Figure>
-
   /** @type {{ caption?: string, children: import('svelte').Snippet }} */
   let { caption, children } = $props();
 </script>

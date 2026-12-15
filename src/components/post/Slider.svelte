@@ -1,9 +1,4 @@
 <script>
-  // A number to drag, for a post's widgets: its name, a hairline track with
-  // a square handle, and the value as it stands.
-  //
-  //   <Slider label="Cell" min={4} max={16} unit="px" bind:value={cell} />
-
   /** @type {{ label: string, value: number, min: number, max: number, step?: number, unit?: string }} */
   let { label, value = $bindable(), min, max, step = 1, unit = '' } = $props();
 </script>

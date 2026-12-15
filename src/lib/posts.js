@@ -1,9 +1,3 @@
-// The log's posts, found where they are written: a folder each in
-// src/posts, its words in index.svx (src/posts/README.md says how to write
-// one). The list reads only their frontmatter; a post's page, words and
-// widgets, is its own script, fetched when it is first shown, so the site
-// grows no heavier as posts are added.
-
 import { listPosts, slugOf } from './posts-list.js';
 
 /** @typedef {import('./posts-list.js').PostInfo} PostInfo */
@@ -12,8 +6,6 @@ import { listPosts, slugOf } from './posts-list.js';
 const frontmatter = import.meta.glob('../posts/*/index.svx', { query: '?metadata', import: 'metadata', eager: true });
 const documents = import.meta.glob('../posts/*/index.svx', { import: 'default' });
 
-/** Newest first. Drafts show while writing (`npm run dev`), never on the
-    site. */
 export const POSTS = listPosts(
   Object.entries(frontmatter).map(([path, metadata]) => [slugOf(path), metadata]),
   { drafts: import.meta.env.DEV },
@@ -22,7 +14,10 @@ export const POSTS = listPosts(
 /** @type {Map<string, Body>} */
 const loaded = new Map();
 
-/** Fetches a post's page, once. @param {string} slug @returns {Promise<Body>} */
+/**
+ * @param {string} slug
+ * @returns {Promise<Body>}
+ */
 export async function load(slug) {
   const known = loaded.get(slug);
   if (known) return known;
@@ -33,5 +28,5 @@ export async function load(slug) {
   return body;
 }
 
-/** A post's page, if it has been fetched. @param {string} slug */
+/** @param {string} slug */
 export const loadedBody = (slug) => loaded.get(slug);
