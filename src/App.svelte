@@ -13,7 +13,7 @@
   /** The bar's pages. */
   const PAGES = [
     { section: null, name: 'Me' },
-    { section: /** @type {const} */ ('blog'), name: 'Blog' },
+    { section: /** @type {const} */ ('log'), name: 'Log' },
   ];
 
   /** Whether a bar page is the view shown, or the section it is in.

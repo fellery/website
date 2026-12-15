@@ -1,8 +1,8 @@
 # Writing a post
 
 Each post is a folder here. The folder's name is the post's address:
-`src/posts/placeholder/` is `/blog/placeholder`. Nothing else needs
-changing: the blog list, the post's page and the build all find posts here.
+`src/posts/placeholder/` is `/log/placeholder`. Nothing else needs
+changing: the log list, the post's page and the build all find posts here.
 
 ```
 src/posts/placeholder/

@@ -4,7 +4,7 @@
 
 /** The sections besides home, in the order the tabs show them. Home is the
     about page. */
-export const SECTIONS = /** @type {const} */ (['blog']);
+export const SECTIONS = /** @type {const} */ (['log']);
 
 /** @typedef {typeof SECTIONS[number]} Section */
 

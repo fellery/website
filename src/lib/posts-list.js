@@ -1,11 +1,11 @@
-// The blog's posts as a list, from what each post's frontmatter says. Plain
+// The log's posts as a list, from what each post's frontmatter says. Plain
 // code with no imports, so the site (lib/posts.js) and the build
 // (vite.config.js), which find the posts each their own way, make the same
 // list from them.
 
 /**
  * @typedef {object} PostInfo
- * @property {string} slug Its folder's name, and its address: `/blog/<slug>`.
+ * @property {string} slug Its folder's name, and its address: `/log/<slug>`.
  * @property {string} title
  * @property {string} date `YYYY-MM-DD`.
  * @property {string} [summary] A line for the list, if it wants one.

@@ -77,8 +77,8 @@ function drafts() {
 }
 
 /**
- * Writes the page at every address the site has (`/blog/index.html`, a
- * post's `/blog/<slug>/index.html` and so on), titled for it, so a shared link or a reload is answered by the
+ * Writes the page at every address the site has (`/log/index.html`, a
+ * post's `/log/<slug>/index.html` and so on), titled for it, so a shared link or a reload is answered by the
  * host as a page, not a 404. `404.html` answers the rest; GitHub Pages
  * serves it for any address it has no file for.
  * @returns {import('vite').Plugin}
