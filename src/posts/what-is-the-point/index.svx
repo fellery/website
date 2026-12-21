@@ -2,6 +2,9 @@
 title: what is the point
 date: 2026-12-15
 kind: personal
+draft: true
 ---
 
-_work in progress_
+I read George Orwell's famous list in his 1964 essay _Politics and the English Language_ and resonated with the third bullet, " 
+ 
+line 2

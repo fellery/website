@@ -2,6 +2,7 @@
 title: compressed data
 date: 2026-12-15
 kind: technical
+draft: true
 ---
 
 _work in progress_
