@@ -5,7 +5,13 @@ kind: personal
 draft: true
 ---
 
-I read George Orwell's famous list in his 1964 essay <a href="https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/#:~:text=i.%20Never%20use%20a%20metaphor,outright%20barbarous." target="_blank" rel="noopener"><em>Politics and the English Language</em></a> and resonated with the third bullet, "
+<script>
+  import Tuner from './Tuner.svelte';
+</script>
+
+George Orwell's 1946 essay <a href="https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/" target="_blank" rel="noopener"><em>Politics and the English Language</em></a> discuss the fluffy pattern used in dishonest writing and thinking &mdash; where language becomes bloated with complex words and figures of speech to obfustcate intention.
+
+The essay deserves a full read, but in his concise <a href="https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/#:~:text=i.%20Never%20use%20a%20metaphor,outright%20barbarous." target="_blank" rel="noopener">list</a> of directions on avoiding this kind of language, I resonated with the third bullet:     
 
 <div class="rules">
 
@@ -18,7 +24,33 @@ I read George Orwell's famous list in his 1964 essay <a href="https://www.orwell
 
 </div>
 
-line 2
+There is beauty in language that is concise and precise. Precision is the detail of facts and concision is the vehicle for those facts. It's usually intuitive, but complex ideas require fine-tuning and understanding of the audience's comprehension.
+
+<Tuner
+    precision={['vague', 'rough', 'exact']}
+    concision={['padded', 'plain', 'tight']}
+    sentences={[
+      [
+        'I just wanted to reach out and see if, at some point in [the not-too-distant future], we might perhaps be able to find a time to get together [somewhere] in the general vicinity of [town].',
+        'I was thinking we could maybe meet up [sometime soon], probably [somewhere around town].',
+        "Let's meet [sometime soon], [somewhere in town].",
+      ],
+      [
+        'I just wanted to reach out and see if, at some point on [Saturday afternoon], we might perhaps be able to get together at [one of the cafés] in the general vicinity of [downtown].',
+        'I was thinking we could meet up on [Saturday afternoon], maybe at [a café downtown].',
+        "Let's meet [Saturday afternoon] at [a café downtown].",
+      ],
+      [
+        'I just wanted to reach out and see if, on [Saturday at 2pm], we might perhaps be able to get together at [the café] that is located on the corner of [5th and Main].',
+        'I was thinking we could meet up on [Saturday at 2pm], at [the café on 5th and Main].',
+        "Let's meet [Saturday at 2pm] at [the café on 5th and Main].",
+      ],
+    ]}
+/>
+
+If you were trying to help your friend locate you in a crowd of people, you'd give precise landmarks, or if it were time sensitive (hopefully) you'd be concise and spare them of many filler words.
+
+The tricky part is finding a balance where the language can be construed accurately without sounding like a robot or fantastical mess. These articles are an excuse to explore interesting topics while improving my writing and speech.
 
 <style>
   .rules :global(ol) {
