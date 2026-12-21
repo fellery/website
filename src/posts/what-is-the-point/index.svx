@@ -5,6 +5,33 @@ kind: personal
 draft: true
 ---
 
-I read George Orwell's famous list in his 1964 essay _Politics and the English Language_ and resonated with the third bullet, " 
- 
+I read George Orwell's famous list in his 1964 essay <a href="https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/#:~:text=i.%20Never%20use%20a%20metaphor,outright%20barbarous." target="_blank" rel="noopener"><em>Politics and the English Language</em></a> and resonated with the third bullet, "
+
+<div class="rules">
+
+1. Never use a metaphor, simile or other figure of speech which you are used to seeing in print.
+2. Never use a long word where a short one will do.
+3. If it is possible to cut a word out, always cut it out.
+4. Never use the passive where you can use the active.
+5. Never use a foreign phrase, a scientific word or a jargon word if you can think of an everyday English equivalent.
+6. Break any of these rules sooner than say anything outright barbarous.
+
+</div>
+
 line 2
+
+<style>
+  .rules :global(ol) {
+    margin-block: 40px;
+  }
+  .rules :global(li) {
+    opacity: 0.15;
+  }
+  .rules :global(li:nth-child(2)),
+  .rules :global(li:nth-child(4)) {
+    opacity: 0.35;
+  }
+  .rules :global(li:nth-child(3)) {
+    opacity: 1;
+  }
+</style>
