@@ -1,11 +1,11 @@
 # Writing a post
 
 Each post is a folder here. The folder's name is the post's address:
-`src/posts/start-here/` is `/log/start-here`. Nothing else needs
+`src/posts/what-is-the-point/` is `/log/what-is-the-point`. Nothing else needs
 changing: the log list, the post's page and the build all find posts here.
 
 ```
-src/posts/start-here/
+src/posts/what-is-the-point/
   index.svx         the post
   Chart.svelte      a widget only this post uses
   diagram.png       a picture it shows
@@ -18,7 +18,7 @@ starts with its frontmatter:
 
 ```md
 ---
-title: start here
+title: what is the point
 date: 2026-12-14
 kind: personal
 draft: true
