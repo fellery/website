@@ -30,7 +30,7 @@ describe('titleOf', () => {
   it('names the page, and a post by its title', () => {
     expect(titleOf(parse('/', POSTS), POSTS)).toBe('marco');
     expect(titleOf(parse('/log', POSTS), POSTS)).toBe('marco / log');
-    expect(titleOf(parse('/log/dots', POSTS), POSTS)).toBe('marco / How the dots are drawn');
+    expect(titleOf(parse('/log/dots', POSTS), POSTS)).toBe('How the dots are drawn');
     expect(titleOf(parse('/x', POSTS), POSTS)).toBe('marco / not found');
   });
 });

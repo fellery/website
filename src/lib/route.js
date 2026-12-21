@@ -37,7 +37,7 @@ export function titleOf(route, posts) {
   if (route.missing) return 'marco / not found';
   if (!route.section) return 'marco';
   if (!route.slug) return `marco / ${route.section}`;
-  return `marco / ${posts.find((p) => p.slug === route.slug)?.title ?? route.slug}`;
+  return posts.find((p) => p.slug === route.slug)?.title ?? route.slug;
 }
 
 /** @param {Named[]} posts */
