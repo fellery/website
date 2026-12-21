@@ -1,13 +1,15 @@
 <script>
-  /** @type {{ kind: import('../lib/posts-list.js').Kind }} */
-  let { kind } = $props();
+  /** @type {{ kind: import('../lib/posts-list.js').Kind, hook?: string }} */
+  let { kind, hook } = $props();
 
   const MARKS = { thought: '?', build: '!' };
+  const HOOKS = { thought: 'thinking out loud', build: 'something I made' };
+  const tip = $derived(hook ?? HOOKS[kind]);
 </script>
 
-<span class="mark" role="img" aria-label={kind}>
+<span class="mark" role="img" aria-label="{kind}: {tip}">
   {MARKS[kind]}
-  <span class="tip label" aria-hidden="true">{kind}</span>
+  <span class="tip" aria-hidden="true">{tip}</span>
 </span>
 
 <style>
@@ -16,24 +18,20 @@
     display: inline-flex;
     padding: 6px;
     margin: -6px;
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 1;
     cursor: default;
   }
   .tip {
     position: absolute;
     bottom: calc(100% + 2px);
-    left: 50%;
+    right: 0;
     z-index: 2;
-    padding: 4px 7px 4px 8px;
+    padding: 5px 8px;
     background: var(--ink-strong);
     color: var(--bg);
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1;
     white-space: nowrap;
     pointer-events: none;
-    transform: translateX(-50%);
     visibility: hidden;
   }
   .mark:hover .tip,

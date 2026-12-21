@@ -8,7 +8,7 @@ export const KINDS = /** @type {const} */ (['thought', 'build']);
  * @property {string} title
  * @property {string} date
  * @property {Kind} kind
- * @property {string} [summary]
+ * @property {string} [hook]
  */
 
 /**
@@ -32,7 +32,7 @@ export function listPosts(found, { drafts }) {
       title: m.title,
       date: m.date,
       kind,
-      ...(typeof m.summary === 'string' ? { summary: m.summary } : {}),
+      ...(typeof m.hook === 'string' ? { hook: m.hook } : {}),
     });
   }
   return posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));

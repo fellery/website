@@ -21,8 +21,8 @@
           <a href="/log/{p.slug}">
             <time datetime={p.date}>{day(p.date)}</time>
             <span class="title">
-              <span class="kind"><Kind kind={p.kind} /></span>
               <span class="name">{p.title}</span>
+              <span class="kind"><Kind kind={p.kind} hook={p.hook} /></span>
             </span>
           </a>
         </li>
@@ -79,13 +79,11 @@
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 2px;
+    gap: 1ch;
     min-width: 0;
   }
   .kind {
     display: flex;
-    align-self: flex-start;
-    margin-top: -3px;
     color: var(--muted);
   }
   .name {

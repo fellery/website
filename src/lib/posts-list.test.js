@@ -4,7 +4,7 @@ import { listPosts, slugOf } from './posts-list.js';
 describe('listPosts', () => {
   const found = /** @type {[string, unknown][]} */ ([
     ['old', { title: 'Old', date: '2026-01-02', kind: 'thought' }],
-    ['new', { title: 'New', date: '2027-03-04', kind: 'build', summary: 'A line.' }],
+    ['new', { title: 'New', date: '2027-03-04', kind: 'build', hook: 'A line.' }],
     ['wip', { title: 'Draft', date: '2027-05-06', kind: 'thought', draft: true }],
   ]);
 
@@ -19,7 +19,7 @@ describe('listPosts', () => {
       title: 'New',
       date: '2027-03-04',
       kind: 'build',
-      summary: 'A line.',
+      hook: 'A line.',
     });
   });
 

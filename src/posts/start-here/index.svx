@@ -2,6 +2,7 @@
 title: start here
 date: 2026-12-15
 kind: thought
+hook: what's the point of this
 ---
 
 _work in progress_

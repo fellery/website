@@ -21,7 +21,7 @@ starts with its frontmatter:
 title: start here
 date: 2026-12-14
 kind: thought
-summary: One line for the list, if it wants one.
+hook: what's the point of this
 draft: true
 ---
 ```
@@ -29,7 +29,9 @@ draft: true
 `title`, `date` (as `YYYY-MM-DD`) and `kind` are needed; the build stops and
 names the post if one is missing. `kind` is `thought` for an entry that thinks
 something through, or `build` for one about making something; the log marks
-each with its icon. A post with `draft: true` shows while writing
+each with `?` or `!` after its title. Hovering the mark shows the `hook`, a
+line in your own voice for what the post is about. It's optional; without it
+the mark says "thinking out loud" or "something I made". A post with `draft: true` shows while writing
 (`npm run dev`) and is left out of the site entirely, words and widgets.
 Delete the line, or set it to `false`, to publish.
 
