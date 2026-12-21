@@ -22,7 +22,7 @@
             <time datetime={p.date}>{day(p.date)}</time>
             <span class="title">
               <span class="name">{p.title}</span>
-              <span class="kind"><Kind kind={p.kind} hook={p.hook} /></span>
+              <span class="kind"><Kind kind={p.kind} /></span>
             </span>
           </a>
         </li>

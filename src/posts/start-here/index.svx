@@ -1,8 +1,7 @@
 ---
-title: start here
+title: what is the point
 date: 2026-12-15
-kind: thought
-hook: what's the point of this
+kind: personal
 ---
 
 _work in progress_

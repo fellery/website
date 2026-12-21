@@ -1,8 +1,7 @@
 ---
 title: compressed data
 date: 2026-12-15
-kind: build
-hook: how small can it get
+kind: technical
 ---
 
 _work in progress_

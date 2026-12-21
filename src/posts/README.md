@@ -20,18 +20,16 @@ starts with its frontmatter:
 ---
 title: start here
 date: 2026-12-14
-kind: thought
-hook: what's the point of this
+kind: personal
 draft: true
 ---
 ```
 
 `title`, `date` (as `YYYY-MM-DD`) and `kind` are needed; the build stops and
-names the post if one is missing. `kind` is `thought` for an entry that thinks
-something through, or `build` for one about making something; the log marks
-each with `?` or `!` after its title. Hovering the mark shows the `hook`, a
-line in your own voice for what the post is about. It's optional; without it
-the mark says "thinking out loud" or "something I made". A post with `draft: true` shows while writing
+names the post if one is missing. `kind` is the post's category, `personal` or
+`technical`; the log marks each with its own symbol after the title (`?` or
+`!`), and hovering the symbol names the category. A new category is one more
+entry in `MARKS` in `src/lib/posts-list.js`. A post with `draft: true` shows while writing
 (`npm run dev`) and is left out of the site entirely, words and widgets.
 Delete the line, or set it to `false`, to publish.
 

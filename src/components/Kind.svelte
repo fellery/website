@@ -1,15 +1,13 @@
 <script>
-  /** @type {{ kind: import('../lib/posts-list.js').Kind, hook?: string }} */
-  let { kind, hook } = $props();
+  import { MARKS } from '../lib/posts-list.js';
 
-  const MARKS = { thought: '?', build: '!' };
-  const HOOKS = { thought: 'thinking out loud', build: 'something I made' };
-  const tip = $derived(hook ?? HOOKS[kind]);
+  /** @type {{ kind: import('../lib/posts-list.js').Kind }} */
+  let { kind } = $props();
 </script>
 
-<span class="mark" role="img" aria-label="{kind}: {tip}">
+<span class="mark" role="img" aria-label={kind}>
   {MARKS[kind]}
-  <span class="tip" aria-hidden="true">{tip}</span>
+  <span class="tip" aria-hidden="true">{kind}</span>
 </span>
 
 <style>

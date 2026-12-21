@@ -1,6 +1,8 @@
-export const KINDS = /** @type {const} */ (['thought', 'build']);
+export const MARKS = /** @type {const} */ ({ personal: '?', technical: '!' });
 
-/** @typedef {(typeof KINDS)[number]} Kind */
+/** @typedef {keyof typeof MARKS} Kind */
+
+const KINDS = /** @type {Kind[]} */ (Object.keys(MARKS));
 
 /**
  * @typedef {object} PostInfo
@@ -8,7 +10,6 @@ export const KINDS = /** @type {const} */ (['thought', 'build']);
  * @property {string} title
  * @property {string} date
  * @property {Kind} kind
- * @property {string} [hook]
  */
 
 /**
@@ -32,7 +33,6 @@ export function listPosts(found, { drafts }) {
       title: m.title,
       date: m.date,
       kind,
-      ...(typeof m.hook === 'string' ? { hook: m.hook } : {}),
     });
   }
   return posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
