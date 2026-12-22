@@ -2,24 +2,31 @@
   import { Tween } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
 
-  /** @type {{ label: string, stops: string[], value: number }} */
-  let { label, stops, value = $bindable() } = $props();
+  /** @type {{ label: string, stops: string[], value: number, ontouch?: () => void }} */
+  let { label, stops, value = $bindable(), ontouch } = $props();
 
   const last = $derived(stops.length - 1);
   const shown = new Tween(value, { duration: 180, easing: cubicOut });
+
+  let mine = value;
+  $effect(() => {
+    if (value === mine) return;
+    mine = value;
+    shown.set(value, { duration: 600 });
+  });
 
   const at = (/** @type {number} */ i) => `calc(7px + (100% - 14px) * ${i / (stops.length - 1)})`;
 
   /** @param {number} i */
   function go(i) {
-    value = Math.max(0, Math.min(last, i));
+    value = mine = Math.max(0, Math.min(last, i));
     shown.target = value;
   }
 
   /** @param {Event & { currentTarget: HTMLInputElement }} e */
   function slide(e) {
     const raw = Number(e.currentTarget.value);
-    value = Math.round(raw);
+    value = mine = Math.round(raw);
     shown.set(raw, { duration: 0 });
   }
 
@@ -28,6 +35,7 @@
     const to = { ArrowLeft: value - 1, ArrowDown: value - 1, ArrowRight: value + 1, ArrowUp: value + 1, Home: 0, End: last }[e.key];
     if (to === undefined) return;
     e.preventDefault();
+    ontouch?.();
     go(to);
   }
 </script>
@@ -49,6 +57,7 @@
       oninput={slide}
       onchange={() => go(value)}
       onkeydown={key}
+      onpointerdown={ontouch}
       aria-label={label}
       aria-valuetext={stops[value]}
     />
@@ -59,6 +68,7 @@
         class:on={i === value}
         style:left={at(i)}
         tabindex="-1"
+        onpointerdown={ontouch}
         onclick={() => go(i)}>{stop}</button
       >
     {/each}
