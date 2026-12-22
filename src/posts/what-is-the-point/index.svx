@@ -9,9 +9,11 @@ draft: true
   import Tuner from './Tuner.svelte';
 </script>
 
-George Orwell's 1946 essay <a href="https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/" target="_blank" rel="noopener"><em>Politics and the English Language</em></a> discuss the fluffy pattern used in dishonest writing and thinking &mdash; where language becomes bloated with complex words and figures of speech to obfustcate intention.
+I want to improve my communication &mdash; not that I'm so bad right now, but I'm slow. Often, I'll scrutinize every word I write trying to communicate my thoughts honestly and accurately; it takes forever and can sound robotic.
 
-The essay deserves a full read, but in his concise <a href="https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/#:~:text=i.%20Never%20use%20a%20metaphor,outright%20barbarous." target="_blank" rel="noopener">list</a> of directions on avoiding this kind of language, I resonated with the third bullet:     
+George Orwell's 1946 essay <a href="https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/" target="_blank" rel="noopener"><em>Politics and the English Language</em></a> discusses the fluff of dishonest writing and thinking &mdash; language bloated with complex words and figures of speech to obfuscate intention.
+
+The essay deserves a full read, but in his concise <a href="https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/#:~:text=i.%20Never%20use%20a%20metaphor,outright%20barbarous." target="_blank" rel="noopener">list</a> of directions on avoiding this kind of language, I resonated with the third bullet:
 
 <div class="rules">
 
@@ -24,33 +26,35 @@ The essay deserves a full read, but in his concise <a href="https://www.orwellfo
 
 </div>
 
-There is beauty in language that is concise and precise. Precision is the detail of facts and concision is the vehicle for those facts. It's usually intuitive, but complex ideas require fine-tuning and understanding of the audience's comprehension.
+There is beauty in language that is concise and precise. Precision is the detail of facts and concision is the vehicle for those facts. It's usually intuitive, but complex ideas require fine-tuning.
+
+If you were helping a friend find you in a crowd, you'd give them precise landmarks, and if it were time sensitive, (hopefully) you'd skip the filler.
 
 <Tuner
     precision={['vague', 'rough', 'exact']}
     concision={['padded', 'plain', 'tight']}
     sentences={[
       [
-        'I just wanted to reach out and see if, at some point in [the not-too-distant future], we might perhaps be able to find a time to get together [somewhere] in the general vicinity of [town].',
-        'I was thinking we could maybe meet up [sometime soon], probably [somewhere around town].',
-        "Let's meet [sometime soon], [somewhere in town].",
+        "Hey, so I'm pretty sure that I'm currently standing [somewhere] in the general area that's more or less [near the stage], if that helps at all.",
+        "I think I'm [somewhere near the stage] right now.",
+        '[Near the stage].',
       ],
       [
-        'I just wanted to reach out and see if, at some point on [Saturday afternoon], we might perhaps be able to get together at [one of the cafés] in the general vicinity of [downtown].',
-        'I was thinking we could meet up on [Saturday afternoon], maybe at [a café downtown].',
-        "Let's meet [Saturday afternoon] at [a café downtown].",
+        "Hey, so I'm pretty sure that I'm currently standing over on [the left side of the stage], kind of in the general area of [the food trucks], if that helps at all.",
+        "I think I'm on [the left side of the stage], near [the food trucks].",
+        '[Left of the stage], by [the food trucks].',
       ],
       [
-        'I just wanted to reach out and see if, on [Saturday at 2pm], we might perhaps be able to get together at [the café] that is located on the corner of [5th and Main].',
-        'I was thinking we could meet up on [Saturday at 2pm], at [the café on 5th and Main].',
-        "Let's meet [Saturday at 2pm] at [the café on 5th and Main].",
+        "Hey, so I'm pretty sure I'm standing right under [the blue flag] that's just to the [left of the sound tent], and I'm in [a red jacket], if that helps at all.",
+        "I'm under [the blue flag], just [left of the sound tent], wearing [a red jacket].",
+        'Under [the blue flag], [left of the sound tent]. [Red jacket].',
       ],
     ]}
 />
 
-If you were trying to help your friend locate you in a crowd of people, you'd give precise landmarks, or if it were time sensitive (hopefully) you'd be concise and spare them of many filler words.
+The tricky part is finding a balance where the language can be construed accurately without sounding like a robot or a flowery mess.
 
-The tricky part is finding a balance where the language can be construed accurately without sounding like a robot or fantastical mess. These articles are an excuse to explore interesting topics while improving my writing and speech.
+These articles are an excuse to explore interesting topics while improving my writing and speech. Some of them might be more polished than others; some might be technical or philosophical. Regardless, I want to create engaging articles on topics that interest me. I hope this is the first of many. 
 
 <style>
   .rules :global(ol) {
