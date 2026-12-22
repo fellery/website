@@ -1,8 +1,7 @@
 ---
 title: what is the point
-date: 2026-12-15
+date: 2026-12-22
 kind: personal
-draft: true
 ---
 
 <script>
@@ -11,7 +10,7 @@ draft: true
 
 I want to improve my communication &mdash; not that I'm so bad right now, but I'm slow. Often, I'll scrutinize every word I write trying to communicate my thoughts honestly and accurately; it takes forever and can sound robotic.
 
-George Orwell's 1946 essay <a href="https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/" target="_blank" rel="noopener"><em>Politics and the English Language</em></a> discusses the fluff of dishonest writing and thinking &mdash; language bloated with complex words and figures of speech to obfuscate intention.
+George Orwell's 1946 essay <a href="https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/" target="_blank" rel="noopener"><em>Politics and the English Language</em></a> discusses the fluff of dishonest writing and thinking &mdash; language bloated with complex words and figures of speech to hide intention.
 
 The essay deserves a full read, but in his concise <a href="https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/#:~:text=i.%20Never%20use%20a%20metaphor,outright%20barbarous." target="_blank" rel="noopener">list</a> of directions on avoiding this kind of language, I resonated with the third bullet:
 
@@ -25,6 +24,8 @@ The essay deserves a full read, but in his concise <a href="https://www.orwellfo
 6. Break any of these rules sooner than say anything outright barbarous.
 
 </div>
+
+I try to slim down sentences. It's a minimalist's dream but it's often too cryptic for most people to understand.
 
 There is beauty in language that is concise and precise. Precision is the detail of facts and concision is the vehicle for those facts. It's usually intuitive, but complex ideas require fine-tuning.
 
@@ -54,7 +55,7 @@ If you were helping a friend find you in a crowd, you'd give them precise landma
 
 The tricky part is finding a balance where the language can be construed accurately without sounding like a robot or a flowery mess.
 
-These articles are an excuse to explore interesting topics while improving my writing and speech. Some of them might be more polished than others; some might be technical or philosophical. Regardless, I want to create engaging articles on topics that interest me. I hope this is the first of many. 
+These articles are an excuse to explore interesting topics while improving my writing and speech. Some of them might be more polished than others; some might be technical or philosophical. Regardless, I want to create engaging articles on topics that interest me. With lots of room for improvement, I hope this is the first of many.
 
 <style>
   .rules :global(ol) {
